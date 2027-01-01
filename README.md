@@ -1,11 +1,38 @@
 # 伍入小说写作（Wuru Fiction Writing）
 
-从零写小说、去AI味、改稿、审稿、评稿——一个把"太AI了"变成"像人写的"的写作技能。
+![license](https://img.shields.io/badge/license-MIT-green.svg)
+![version](https://img.shields.io/badge/version-9.17.0-blue.svg)
+![stars](https://img.shields.io/github/stars/hytroxu/wuru-fiction-writing.svg)
+![forks](https://img.shields.io/github/forks/hytroxu/wuru-fiction-writing.svg)
 
-- **版本**: 9.17.0
-- **分类**: writing
-- **依赖**: 本地 Python 3.7+，无需联网、无需 API Key
-- **主文件**: `SKILL.md`
+> **把"太AI了"变成"像人写的"——一个本地运行、无需 API Key 的中文小说写作技能。**
+
+从零写小说、去AI味、改稿、审稿、评稿，一个技能包全包。本地 Python 3.7+ 即可跑，不联网、不依赖任何模型 API。
+
+---
+
+## 30 秒上手
+
+```bash
+# 1. 把技能目录放进任意支持 skill 的 agent（Cursor / Claude Code / DeepSeek / 本地 agent 均可）
+git clone https://github.com/hytroxu/wuru-fiction-writing.git
+
+# 2. 在你的 agent 里对 SKILL.md 说：
+#    「帮我把下面这段 AI 文去AI味，只输出干净正文」
+#    agent 会按流程执行，最后跑 deliver.py
+python <SKILL_DIR>/scripts/deliver.py <WORKSPACE>/编辑产物/质检/第N章.md
+
+# 3. 看到 READY: PASS，就是交付了
+```
+
+| 需求 | 怎么说 | 走哪条流程 |
+|------|--------|-----------|
+| 从零写小说 | 「帮我写一章，题材是……」 | 六步写新章流程 |
+| 去AI味 / 修改 | 「这段太AI了，说人话」 | `--rewrite` 改写流程 |
+| 故事策略 | 「这个剧情怎么设计」 | 故事策略（story/） |
+| 审稿 / 评稿 | 「帮我审稿，指出问题」 | 文学批评流程 |
+
+---
 
 ## 这是什么
 
@@ -97,6 +124,13 @@ wuru-fiction-writing/
 - **试读反馈**：3 个视角（目标读者 / 非目标读者 / 编辑），每个视角 ≥2 条带正文引文的反馈；引文必须能在正文里找到。
 - **回改留痕**：表格形式（# | 反馈 | 改前片段 | 改后片段 | 依据/改了什么），改后片段要落在正文或标注已删。
 - **正文**：汉字 ≥30、至少 2 个段落（`novel_gate.py` 会拦空稿 / 过短 / 单段）。
+
+## 常见问题
+
+- **要 API Key 吗？** 不要。本地 Python 3.7+，不联网、不调模型 API。
+- **支持哪些 agent？** 任何能读 `SKILL.md` 并执行脚本的 agent 都能用：Cursor、Claude Code、DeepSeek、本地脚本 agent 等。
+- **能换风格锚吗？** 能。用你自己写的真实文字当风格锚，效果最好；skill 不会替你编风格。
+- **能只去AI不改内容吗？** 能，走 `--rewrite` 流程，保留你的剧情与人物，只重写语言分布。
 
 ## 诚实边界
 
